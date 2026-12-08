@@ -53,6 +53,9 @@ main = do
   assert $ isRight $ runExcept $ readNumber (unsafeToForeign 42)
   assert $ runExcept (readNumber (unsafeToForeign 42)) == Right 42.0
   assert $ runExcept (readNumber (unsafeToForeign (-42))) == Right (-42.0)
+  assert $ runExcept (readNumber (unsafeToForeign 42.5)) == Right 42.5
+  assert $ runExcept (readNumber (unsafeToForeign 2147483647)) == Right 2147483647.0
+  assert $ runExcept (readNumber (unsafeToForeign (-2147483648))) == Right (-2147483648.0)
   assert $ isLeft $ runExcept $ readNumber (unsafeToForeign "42")
 
   log "Testing readInt"

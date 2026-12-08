@@ -33,3 +33,6 @@
     public static Object isUndefined = (java.util.function.Function<Object, Object>) (value) -> value == undefined;
 
     public static Object isArray = (java.util.function.Function<Object, Object>) (value) -> value instanceof Object[];
+
+    public static final Object numberValue = (java.util.function.Function<Object, Object>) (value) ->
+        ((Number) value).doubleValue();

@@ -151,7 +151,12 @@ readBoolean = unsafeReadTagged "Boolean"
 
 -- | Attempt to coerce a foreign value to a `Number`.
 readNumber :: forall m. Monad m => Foreign -> ExceptT (NonEmptyList ForeignError) m Number
-readNumber = unsafeReadTagged "Number"
+readNumber value
+  | tagOf value == "Number" = pure (numberValue value)
+  | otherwise = fail $ TypeMismatch "Number" (tagOf value)
+
+-- Java distinguishes boxed Int and Number values; normalize after the tag check.
+foreign import numberValue :: Foreign -> Number
 
 -- | Attempt to coerce a foreign value to an `Int`.
 readInt :: forall m. Monad m => Foreign -> ExceptT (NonEmptyList ForeignError) m Int
